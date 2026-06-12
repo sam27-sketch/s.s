@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Mi Persona Favorita</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #ffe6ea, #ffb3c1);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #4a4a4a;
+        }
+        .login-container {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            max-width: 400px;
+            width: 90%;
+        }
+        h1 {
+            font-size: 24px;
+            margin-bottom: 10px;
+            color: #ff4d6d;
+        }
+        p {
+            font-size: 16px;
+            margin-bottom: 25px;
+            color: #7a7a7a;
+        }
+        input[type="text"] {
+            width: 100%;
+            padding: 12px 20px;
+            margin-bottom: 20px;
+            border: 2px solid #ffccd5;
+            border-radius: 25px;
+            outline: none;
+            font-size: 16px;
+            text-align: center;
+            transition: border-color 0.3s;
+        }
+        input[type="text"]:focus {
+            border-color: #ff4d6d;
+        }
+        button {
+            background-color: #ff4d6d;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: background-color 0.3s, transform 0.2s;
+        }
+        button:hover {
+            background-color: #ff758f;
+            transform: scale(1.05);
+        }
+        .error-message {
+            color: #ff0033;
+            font-size: 14px;
+            margin-top: 10px;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="login-container">
+        <h1>Hola, mi amor ❤️</h1>
+        <p>Para ver tu sorpresa, ingresa tu fecha de cumpleaños (ejemplo: 11defebrero):</p>
+        
+        <input type="text" id="passwordInput" placeholder="Tu fecha de cumpleaños...">
+        <button onclick="verificarContrasena()">Ingresar</button>
+        
+        <p id="errorTxt" class="error-message">¡Esa no es la fecha correcta, intenta de nuevo! 😘</p>
+    </div>
+
+    <script>
+        function verificarContrasena() {
+            // Convertimos a minúsculas y quitamos espacios para evitar errores de tipeo
+            const input = document.getElementById('passwordInput').value.toLowerCase().replace(/\s+/g, '');
+            const errorTxt = document.getElementById('errorTxt');
+
+            // La contraseña ahora es la fecha de cumpleaños
+            if (input === "11-02-2008") {
+                errorTxt.style.display = "none";
+                window.location.href = "sorpresa.html";
+            } else {
+                errorTxt.style.display = "block";
+            }
+        }
+
+        document.getElementById('passwordInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                verificarContrasena();
+            }
+        });
+    </script>
+</body>
+</html>

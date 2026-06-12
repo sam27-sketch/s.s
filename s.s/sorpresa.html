@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Ti con Amor</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            background-color: #0d0d16;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            font-family: 'Georgia', serif;
+        }
+        
+        /* Contenedor central que delimita el borde y el corazón */
+        #main-container {
+            position: relative;
+            width: 700px;
+            height: 700px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Estilo base para cada frase del borde */
+        .frase-borde {
+            position: absolute;
+            color: #ffb3c1;
+            font-size: 13px; /* Tamaño pequeño como en la imagen */
+            font-weight: 500;
+            white-space: nowrap;
+            text-shadow: 0 0 8px rgba(255, 179, 193, 0.5);
+            opacity: 0;
+            animation: aparecerContorno 1.5s ease-out forwards;
+        }
+
+        /* Corazón rojo sólido central con glow */
+        .heart-solid {
+            position: absolute;
+            width: 280px; /* Un poco más grande para ser el centro */
+            height: 280px;
+            background-color: #e74c3c;
+            transform: rotate(-45deg);
+            box-shadow: 0 0 30px rgba(231, 76, 60, 0.6);
+            z-index: 20;
+            animation: latidoNormal 1.2s infinite;
+        }
+
+        /* Forma de corazón con pseudo-elementos */
+        .heart-solid::before,
+        .heart-solid::after {
+            content: "";
+            position: absolute;
+            width: 280px;
+            height: 280px;
+            background-color: #e74c3c;
+            border-radius: 50%;
+        }
+
+        .heart-solid::before {
+            top: -140px;
+            left: 0;
+        }
+
+        .heart-solid::after {
+            top: 0;
+            left: 140px;
+        }
+
+        /* Texto "Je t'aime" centrado, sin girar */
+        .center-text {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) rotate(45deg); /* Compensa el giro del corazón */
+            color: white;
+            font-size: 3rem;
+            font-weight: bold;
+            font-style: italic;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.3);
+            text-align: center;
+            z-index: 25;
+        }
+
+        /* Animación para que las frases aparezcan en orden */
+        @keyframes aparecerContorno {
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes latidoNormal {
+            0% { transform: scale(1) rotate(-45deg); }
+            50% { transform: scale(1.06) rotate(-45deg); }
+            100% { transform: scale(1) rotate(-45deg); }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="main-container">
+        <div class="heart-solid">
+            <div class="center-text">Je t'aime</div>
+        </div>
+        
+        <div id="borde-frases"></div>
+    </div>
+
+    <script>
+        // Lista de frases, duplicadas y ordenadas para que formen un contorno completo y denso
+        const listaFrases = [
+            "Eres mi pensamiento favorito", "Tu sonrisa me cambia el día", "Mi lugar seguro eres tú",
+            "Contigo todo es más bonito", "Amo cada detalle de ti", "Gracias por existir",
+            "Eres mi felicidad entera", "Cada segundo contigo vale oro", "Te elijo hoy y siempre",
+            "Tu amor me llena el alma", "Eres mi sol en días lluviosos", "Haces mi mundo más bello",
+            "Mi corazón es completamente tuyo", "Me encantas de pies a cabeza", "Eres mi mejor casualidad",
+            "Estar contigo es un sueño", "Te amo más de lo que imaginas", "Eres mi hogar",
+            "Tu felicidad es la mía", "Eres el motivo de mis sonrisas", "Amo tu hermosa forma de ser",
+            "Mi destino favorito es a tu lado", "Eres mi complemento perfecto", "Me robaste el corazón",
+            "Eres más de lo que siempre pedí", "A tu lado soy la persona más feliz", "Contigo el amor tiene sentido",
+            "Eres mi presente y mi futuro", "Adoro mirarte a los ojos", "Haces latir mi corazón con fuerza",
+            // Se repiten para que haya suficientes para el contorno completo
+            "Eres mi pensamiento favorito", "Tu sonrisa me cambia el día", "Mi lugar seguro eres tú",
+            "Contigo todo es más bonito", "Amo cada detalle de ti", "Gracias por existir",
+            "Eres mi felicidad entera", "Cada segundo contigo vale oro", "Te elijo hoy y siempre"
+        ];
+
+        const bordeContainer = document.getElementById('borde-frases');
+        const mainContainer = document.getElementById('main-container');
+        const numFrases = listaFrases.length;
+        
+        // Función para calcular la posición exacta de cada frase para formar el contorno
+        function formarBorde() {
+            listaFrases.forEach((frase, index) => {
+                const elemento = document.createElement('div');
+                elemento.classList.add('frase-borde');
+                elemento.innerText = frase;
+
+                // El ángulo para cada frase, de 0 a 360 grados
+                const anguloRadianes = (index / numFrases) * (2 * Math.PI);
+                
+                // Definir la forma paramétrica del contorno (un corazón o elipse suave)
+                // Se ajusta la escala para que se sitúe por fuera del corazón central
+                const escalaX = 260; // Ancho del contorno
+                const escalaY = 240; // Alto del contorno
+
+                // Fórmula matemática para el contorno: una suave elipse de corazón
+                const x = 350 + escalaX * Math.cos(anguloRadianes) * Math.cos(anguloRadianes/2);
+                const y = 350 - escalaY * Math.sin(anguloRadianes);
+
+                elemento.style.left = `${x}px`;
+                elemento.style.top = `${y}px`;
+                
+                // Rotar cada frase para que siga la dirección del contorno
+                // El factor 0.35 suaviza la rotación para que sea elegante
+                const anguloGrados = (anguloRadianes * 180 / Math.PI);
+                elemento.style.transform = `translate(-50%, -50%) rotate(${anguloGrados * 0.35}deg)`;
+
+                // Efecto cascada: aparecen secuencialmente una tras otra con retraso
+                elemento.style.animationDelay = `${index * 0.1}s`;
+
+                bordeContainer.appendChild(elemento);
+            });
+        }
+
+        // Lanza la función al cargar
+        formarBorde();
+    </script>
+</body>
+</html>
